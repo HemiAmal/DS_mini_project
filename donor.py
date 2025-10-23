@@ -75,15 +75,15 @@ class DonorHelper:
         sorted_donations = insertion_sort(list(donations))
         
         result = "Your Donations:\n"
-        result += "+----+------------+----------+------------+----------------+----------------------+\n"
-        result += "| ID | Item Type  | Quantity | Status     | Description    | Created              |\n"
-        result += "+----+------------+----------+------------+----------------+----------------------+\n"
+        result += "+----+-------------------+-----------------+-------------------+-----------------------+-----------------------------+\n"
+        result += "| ID |    Item Type      |    Quantity     |       Status      |      Description      |          Created            |\n"
+        result += "+----+-------------------+-----------------+-------------------+-----------------------+-----------------------------+\n"
         
         for donation in sorted_donations:
             description = donation[4] if donation[4] else "N/A"
             result += f"| {donation[0]:<2} | {donation[2]:<10} | {donation[3]:<8} | {donation[5]:<12} | {description:<14} | {donation[6]:<19} |\n"
         
-        result += "+----+------------+----------+------------+----------------+----------------------+\n"
+        result += "+----+-------------------+-----------------+-------------------+-----------------------+-----------------------------+\n"
         return True, result
     
     def view_my_transporter_profile(self):
@@ -98,11 +98,11 @@ class DonorHelper:
             return False, "You are not registered as a transporter."
         
         result = "Transporter Profile:\n"
-        result += "+----+--------------+----------+----------------+------------+\n"
-        result += "| ID | Vehicle Type | Capacity | Location       | Available  |\n"
-        result += "+----+--------------+----------+----------------+------------+\n"
+        result += "+----+---------------------+-----------------+-----------------------+-------------------+\n"
+        result += "| ID |     Vehicle Type    |     Capacity    |         Location      |      Available    |\n"
+        result += "+----+---------------------+-----------------+-----------------------+-------------------+\n"
         result += f"| {transporter[0]:<2} | {transporter[2]:<12} | {transporter[3]:<8} | {transporter[4]:<14} | {'Yes' if transporter[5] else 'No':<10} |\n"
-        result += "+----+--------------+----------+----------------+------------+\n"
+        result += "+----+---------------------+-----------------+-----------------------+-------------------+\n"
         
         return True, result
     
@@ -167,14 +167,14 @@ class DonorHelper:
             self.delivery_queue.enqueue(order)
         
         result = "Your Delivery Orders:\n"
-        result += "+----+------------+----------+----------------+----------------+------------+----------------------+\n"
-        result += "| ID | Request    | Quantity | From           | To             | Status     | Created              |\n"
-        result += "+----+------------+----------+----------------+----------------+------------+----------------------+\n"
+        result += "+----+-------------------+-----------------+-----------------------+-----------------------+-------------------+-----------------------------+\n"
+        result += "| ID |      Request      |     Quantity    |         From          |            To         | Status            | Created                     |\n"
+        result += "+----+-------------------+-----------------+-----------------------+-----------------------+-------------------+-----------------------------+\n"
         
         for order in orders:
             result += f"| {order[0]:<2} | {order[1]:<10} | {order[2]:<8} | {order[6]:<14} ({order[7]:<10}) | {order[3]:<14} | {order[8]:<10} | {order[9]:<19} |\n"
         
-        result += "+----+------------+----------+----------------+----------------+------------+----------------------+\n"
+        result += "+----+-------------------+-----------------+-----------------------+-----------------------+-------------------+-----------------------------+\n"
         return True, result
     
     def process_next_delivery(self):
